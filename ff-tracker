@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FF Tracker | Advanced Terminal</title>
+    <style>
+        body { background-color: #050505; color: #00ff41; font-family: 'Courier New', monospace; height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
+        .terminal { width: 90%; max-width: 450px; border: 1px solid #00ff41; padding: 20px; background: #0a0a0a; box-shadow: 0 0 15px rgba(0, 255, 65, 0.3); }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #000; border: 1px solid #00ff41; color: #00ff41; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #00ff41; color: #000; border: none; font-weight: bold; cursor: pointer; }
+        #output { margin-top: 20px; border-top: 1px dashed #333; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <h2>> SYSTEM_ACCESS_INIT</h2>
+    <input type="text" id="uid" placeholder="ENTER PLAYER UID...">
+    <button onclick="runTracker()">EXECUTE SEARCH</button>
+    <div id="output"></div>
+</div>
+
+<script>
+    async function runTracker() {
+        const uid = document.getElementById('uid').value;
+        const out = document.getElementById('output');
+        if(!uid) { out.innerText = "> ERROR: INPUT UID!"; return; }
+        
+        out.innerText = "> Connecting to server...";
+        
+        try {
+            const res = await fetch(`https://free-ff-api-src-5lp.onrender.com/api/v1/account?region=IND&uid=${uid}`);
+            const data = await res.json();
+            
+            if(data.basicInfo) {
+                // Hacker Style Text Output
+                out.innerHTML = `
+                    > SUCCESS: TARGET FOUND<br>
+                    > NAME: ${data.basicInfo.nickname}<br>
+                    > LEVEL: ${data.basicInfo.level}<br>
+                    > LIKES: ${data.basicInfo.liked}<br>
+                    > STATUS: ACTIVE
+                `;
+            } else {
+                out.innerText = "> ERROR: UID NOT FOUND IN DATABASE.";
+            }
+        } catch(e) {
+            out.innerText = "> ERROR: CONNECTION FAILED.";
+        }
+    }
+</script>
+</body>
+</html>
+
